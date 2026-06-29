@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atleta Híbrido</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+:root{--ink:#0f0f0f;--paper:#f7f6f2;--mid:#6b6b6b;--line:#e0dfd9;--run:#d94f2b;--lift:#1a56db;--mob:#2e9e6b;--warn:#e8a020;--steel:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+.hdr{background:var(--ink);color:var(--paper);padding:20px 16px 16px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+.hdr-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:44px;line-height:.9;letter-spacing:-1px;text-transform:uppercase}
+.hdr-title span{color:var(--run)}
+.hdr-meta{font-size:11px;color:#aaa;text-align:right;line-height:1.8}
+.hdr-meta strong{color:var(--paper);font-size:13px}
+
+/* NAV */
+.nav{display:flex;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:100;-webkit-overflow-scrolling:touch}
+.nav a{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px;padding:12px 16px;white-space:nowrap;color:var(--mid);border-bottom:3px solid transparent;margin-bottom:-2px}
+.nav a:active{opacity:.7}
+.nav a.w{color:var(--ink);border-color:var(--ink)}
+.nav a.l{color:var(--lift);border-color:var(--lift)}
+.nav a.r{color:var(--run);border-color:var(--run)}
+.nav a.m{color:var(--mob);border-color:var(--mob)}
+.nav a.d{color:var(--warn);border-color:var(--warn)}
+
+/* SECTIONS */
+.sec{padding:20px 16px;max-width:700px;margin:0 auto}
+.sec-head{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-head h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;text-transform:uppercase;line-height:1}
+.badge{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;color:#fff}
+
+/* CARD */
+.card{border:1.5px solid var(--line);border-radius:4px;padding:16px;background:#fff;margin-bottom:14px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.card-title.lift{color:var(--lift);border-color:var(--lift)}
+.card-title.run{color:var(--run);border-color:var(--run)}
+.card-title.mob{color:var(--mob);border-color:var(--mob)}
+
+/* ALERT */
+.alert{border-left:4px solid var(--warn);background:#fff8ee;padding:12px 14px;border-radius:0 4px 4px 0;margin-bottom:16px;font-size:13px;color:var(--steel);line-height:1.6}
+
+/* WEEK GRID */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dcard{border:1.5px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.dhdr{padding:7px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.dbody{padding:9px}
+.pill{display:block;font-size:10px;font-weight:700;padding:3px 7px;border-radius:2px;margin-bottom:4px;text-transform:uppercase;color:#fff}
+.pl{background:var(--lift)}.pr{background:var(--run)}.pm{background:var(--mob)}
+.dsub{font-size:11px;color:var(--mid);margin-top:3px}
+
+/* EX TABLE */
+.ext{width:100%;border-collapse:collapse;margin-bottom:8px}
+.ext th{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mid);padding-bottom:6px;border-bottom:1px solid var(--line);text-align:left}
+.ext td{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+.ext tr:last-child td{border-bottom:none}
+.ext td:first-child{font-weight:500;width:44%;padding-right:8px}
+.ext td:nth-child(2){color:var(--mid);font-size:11px;width:22%}
+.ext td:nth-child(3){color:var(--mid);font-size:11px;font-style:italic}
+
+/* SUPERSET */
+.ss{border:1.5px dashed var(--lift);border-radius:4px;padding:8px 10px;margin:8px 0}
+.ss-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--lift);margin-bottom:6px}
+
+/* RUN CARD */
+.rcard{border-left:4px solid var(--run);padding:14px 16px;background:#fff;border-radius:0 4px 4px 0;margin-bottom:12px}
+.rtype{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-bottom:8px;background:var(--run);color:#fff}
+.rcard h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;margin-bottom:8px}
+.rstats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.rstat .lbl{font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:.8px}
+.rstat .val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px}
+.rdesc{font-size:13px;color:var(--steel);line-height:1.6}
+
+/* GOALS */
+.goal{padding:11px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border-bottom:none}
+.gdist{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:var(--run)}
+.gtarget{font-weight:600;font-size:13px}
+.gdeadline{font-size:11px;color:var(--mid)}
+.gbar-bg{background:var(--line);border-radius:2px;height:5px;margin-top:6px}
+.gbar-fill{height:5px;border-radius:2px;background:var(--run)}
+.gsub{font-size:11px;color:var(--mid);margin-top:3px}
+
+/* MOB */
+.mob-block{border:1.5px solid var(--line);border-radius:4px;background:#fff;margin-bottom:12px;overflow:hidden}
+.mob-phase{padding:9px 14px;background:var(--mob);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.mob-phase span{font-weight:400;font-size:12px;opacity:.85}
+.mobt{width:100%;border-collapse:collapse}
+.mobt td{padding:8px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.mobt td:first-child{font-weight:500;width:50%}
+.mobt td:last-child{color:var(--mid);font-size:11px}
+.mobt tr:last-child td{border-bottom:none}
+
+/* DIET */
+.meal{border:1.5px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;margin-bottom:12px}
+.meal-hdr{display:flex;align-items:center;padding:10px 14px;background:var(--ink);color:var(--paper)}
+.meal-time{font-size:10px;color:#aaa;letter-spacing:1px;text-transform:uppercase}
+.meal-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase}
+.meal-kcal{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;color:var(--warn)}
+.meal-items{padding:4px 14px 10px}
+.mi{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;gap:8px}
+.mi:last-child{border-bottom:none}
+.mi .mac{font-size:11px;color:var(--mid);text-align:right;flex-shrink:0;max-width:45%}
+
+/* MACRO */
+.macrobar{display:flex;gap:3px;border-radius:3px;overflow:hidden;height:9px;margin-top:14px}
+.mp{background:var(--lift)}.mc{background:var(--warn)}.mf{background:var(--mob)}
+.macro-legend{display:flex;gap:14px;margin-top:7px;flex-wrap:wrap}
+.macro-legend span{font-size:11px;color:var(--mid);display:flex;align-items:center;gap:4px}
+.mdot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* BIO */
+.bio-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.bio-stat{text-align:center;padding:10px 6px;background:var(--paper);border-radius:4px}
+.bio-stat .lbl{font-size:9px;color:var(--mid);text-transform:uppercase;letter-spacing:.8px}
+.bio-stat .val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px}
+.bio-stat .sub{font-size:10px;color:var(--mid)}
+.bio-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.bio4{text-align:center;padding:7px 4px;border:1px solid var(--line);border-radius:4px}
+.bio4 .lbl{font-size:9px;color:var(--mid)}
+.bio4 .val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px}
+.bio4 .st{font-size:9px}
+
+/* PROG TABLE */
+.progt{width:100%;border-collapse:collapse;font-size:12px}
+.progt th{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mid);padding-bottom:6px;border-bottom:1px solid var(--line);text-align:left}
+.progt td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.progt tr:last-child td{border-bottom:none}
+
+.note-sm{font-size:11px;color:var(--mid);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.lbl-sm{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+.mt12{margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">Atleta<br><span>Híbrido</span></div>
+  <div class="hdr-meta">
+    <strong>26 anos · 85 kg · 1,83 m</strong><br>
+    Início: 24/06/2026<br>
+    Seg/Qua/Sex: Academia<br>
+    Ter/Qui/Dom: Corrida
+  </div>
+</div>
+
+<div class="nav">
+  <a href="#semana" class="w">📅 Semana</a>
+  <a href="#musculacao" class="l">🏋️ Musculação</a>
+  <a href="#corrida" class="r">🏃 Corrida</a>
+  <a href="#mobilidade" class="m">🧘 Mobilidade</a>
+  <a href="#dieta" class="d">🥗 Dieta</a>
+</div>
+
+<!-- ===== SEMANA ===== -->
+<div id="semana" class="sec">
+  <div class="sec-head">
+    <h2>Semana</h2>
+    <span class="badge" style="background:var(--ink)">Ciclo Padrão</span>
+  </div>
+
+  <div class="wgrid">
+    <div class="dcard"><div class="dhdr">Segunda</div><div class="dbody"><span class="pill pl">Treino A</span><div class="dsub">08h–09h · Full Body<br>Empurrar+Puxar+Core</div></div></div>
+    <div class="dcard"><div class="dhdr">Terça</div><div class="dbody"><span class="pill pr">Corrida</span><div class="dsub">08h–09h<br>Intervalado / Tempo</div></div></div>
+    <div class="dcard"><div class="dhdr">Quarta</div><div class="dbody"><span class="pill pl">Treino B</span><div class="dsub">08h–09h · Full Body<br>Squat+Puxar+Lombar</div></div></div>
+    <div class="dcard"><div class="dhdr">Quinta</div><div class="dbody"><span class="pill pr">Corrida</span><div class="dsub">08h–09h<br>Fartlek / Cadência</div></div></div>
+    <div class="dcard"><div class="dhdr">Sexta</div><div class="dbody"><span class="pill pl">Treino C</span><div class="dsub">08h–09h · Full Body<br>Hinge+Push+Flancos</div></div></div>
+    <div class="dcard"><div class="dhdr">Sábado</div><div class="dbody"><span class="pill pm">Mobilidade</span><div class="dsub">Flexibilidade + ativação + recuperação</div></div></div>
+    <div class="dcard" style="grid-column:1/-1"><div class="dhdr">Domingo</div><div class="dbody"><span class="pill pr">Long Run</span><div class="dsub">Corrida longa — base aeróbica — sem pressa</div></div></div>
+  </div>
+
+  <div class="alert mt12"><strong>⚠️ Lombar:</strong> todos os treinos têm exercícios preventivos. Evite carga excessiva no agachamento e terra até fortalecer a cadeia posterior.</div>
+
+  <div class="card">
+    <div class="card-title">Composição Corporal · 08/04/2026</div>
+    <div class="bio-grid3">
+      <div class="bio-stat"><div class="lbl">Gordura</div><div class="val" style="color:var(--run)">20%</div><div class="sub">Meta: 14–15%</div></div>
+      <div class="bio-stat"><div class="lbl">Massa Musc.</div><div class="val" style="color:var(--lift)">66,1kg</div><div class="sub">Meta: 75–77kg</div></div>
+      <div class="bio-stat"><div class="lbl">Massa Gorda</div><div class="val" style="color:var(--warn)">17,7kg</div><div class="sub">Meta: ~13kg</div></div>
+    </div>
+    <div class="bio-grid4">
+      <div class="bio4"><div class="lbl">Peso</div><div class="val">88,5kg</div><div class="st" style="color:var(--run)">Alto</div></div>
+      <div class="bio4"><div class="lbl">IMC</div><div class="val">26,4</div><div class="st" style="color:var(--warn)">Médio</div></div>
+      <div class="bio4"><div class="lbl">Taxa Musc.</div><div class="val">74,6%</div><div class="st" style="color:var(--mob)">Excelente</div></div>
+      <div class="bio4"><div class="lbl">Idade Met.</div><div class="val">30</div><div class="st" style="color:var(--mob)">Excelente</div></div>
+    </div>
+    <div style="border-top:1px solid var(--line);padding-top:10px;font-size:12px">
+      <div class="lbl-sm">Meta 6 meses — Recomposição</div>
+      📈 Ganhar <strong>7–9kg massa magra</strong> · 📉 Perder <strong>4–5kg gordura</strong><br>
+      ⚖️ Peso alvo <strong>88–90kg</strong> · 🎯 Gordura alvo <strong>14–15%</strong><br>
+      <span style="color:var(--mid);font-size:11px">TMB: 1.899 kcal · Gasto estimado: 2.800–3.100 kcal/dia</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Metas de Corrida</div>
+    <div class="goal">
+      <div class="gdist">15K</div>
+      <div class="gtarget">Sub 1h25min · Pace ~5:40/km</div>
+      <div class="gdeadline">🎯 05/07/2026</div>
+      <div class="gbar-bg"><div class="gbar-fill" style="width:78%"></div></div>
+      <div class="gsub">Atual: ~5:54/km · 78% do objetivo</div>
+    </div>
+    <div class="goal">
+      <div class="gdist">21K</div>
+      <div class="gtarget">Sub 2h · Pace ~5:41/km</div>
+      <div class="gdeadline">🎯 Julho/2026</div>
+      <div class="gbar-bg"><div class="gbar-fill" style="width:60%"></div></div>
+      <div class="gsub">Atual: 2h16min · 60% do objetivo</div>
+    </div>
+    <div class="goal">
+      <div class="gdist">42K</div>
+      <div class="gtarget">Sub 4h · Pace ~5:41/km</div>
+      <div class="gdeadline">🎯 Out–Dez/2026</div>
+      <div class="gbar-bg"><div class="gbar-fill" style="width:30%"></div></div>
+      <div class="gsub">Fase de construção de base</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MUSCULAÇÃO ===== -->
+<div id="musculacao" class="sec">
+  <div class="sec-head">
+    <h2>Musculação</h2>
+    <span class="badge" style="background:var(--lift)">Full Body · 3x/sem</span>
+  </div>
+  <div class="alert"><strong>Protocolo:</strong> 5 min aquecimento (bike ou corrida leve). Descanso: 60–90s acessórios, 2–3min compostos. Técnica sempre acima da carga — especialmente na lombar.</div>
+
+  <!-- TREINO A -->
+  <div class="card">
+    <div class="card-title lift">Treino A — Segunda</div>
+    <div class="lbl-sm">Peito Superior · Costas · Ombro · Core · Braços · ~58 min</div>
+    <table class="ext">
+      <thead><tr><th>Exercício</th><th>Séries</th><th>Obs</th></tr></thead>
+      <tbody>
+        <tr><td>Supino Inclinado c/ Halteres</td><td>3 × 8–12</td><td>Peito superior — ponto fraco, prioridade</td></tr>
+        <tr><td>Remada Serrote c/ Haltere</td><td>3 × 8–12/lado</td><td>Apoio no banco, lombar protegida</td></tr>
+        <tr><td>Desenvolvimento Militar c/ Halteres</td><td>3 × 8–12</td><td>Sentado, core ativado</td></tr>
+        <tr><td>Pulldown Barra Larga (Polia Alta)</td><td>3 × 8–12</td><td>Cotovelo em "V", amplitude total</td></tr>
+      </tbody>
+    </table>
+    <div class="ss">
+      <div class="ss-lbl">⚡ Superset Braços · 3 rodadas · 90s descanso</div>
+      <table class="ext"><tbody>
+        <tr><td>Rosca Direta c/ Halteres</td><td>3 × 8–12</td><td>Sem balançar o tronco</td></tr>
+        <tr><td>Tríceps Corda (Polia)</td><td>3 × 8–12</td><td>Cotovelo fixo, abre na descida</td></tr>
+      </tbody></table>
+    </div>
+    <table class="ext"><tbody>
+      <tr><td>Prancha Frontal</td><td>3 × 45–60s</td><td>Lombar plana — não arqueie</td></tr>
+      <tr><td>Dead Bug</td><td>3 × 10/lado</td><td>⚠️ Lombar colada no chão, lento</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- TREINO B -->
+  <div class="card">
+    <div class="card-title lift">Treino B — Quarta</div>
+    <div class="lbl-sm">Peito · Quadríceps · Posterior · Costas · Lombar · Braços · ~58 min</div>
+    <table class="ext">
+      <thead><tr><th>Exercício</th><th>Séries</th><th>Obs</th></tr></thead>
+      <tbody>
+        <tr><td>Agachamento Goblet (Haltere)</td><td>3 × 8–12</td><td>Progressão p/ barra quando lombar estiver forte</td></tr>
+        <tr><td>Terra Romeno c/ Halteres</td><td>3 × 8–12</td><td>⚠️ Carga moderada, técnica perfeita</td></tr>
+        <tr><td>Barra Fixa ou Graviton</td><td>3 × 8–12</td><td>Pegada aberta. Graviton: regula contrapeso</td></tr>
+        <tr><td>Crucifixo Polia Baixa</td><td>3 × 8–12</td><td>Polia baixa, arco até o centro — peito médio/superior</td></tr>
+      </tbody>
+    </table>
+    <div class="ss">
+      <div class="ss-lbl">⚡ Superset Braços · 3 rodadas · 90s descanso</div>
+      <table class="ext"><tbody>
+        <tr><td>Rosca Direta Barra W</td><td>3 × 8–12</td><td>Cotovelo fixo no corpo</td></tr>
+        <tr><td>Tríceps Testa c/ Barra W</td><td>3 × 8–12</td><td>Cotovelo aponta pro teto, não abre</td></tr>
+      </tbody></table>
+    </div>
+    <table class="ext"><tbody>
+      <tr><td>Extensão Lombar (Banco Romano)</td><td>3 × 12–15</td><td>⚠️ Sem peso extra, foco em controle</td></tr>
+      <tr><td>Bird Dog</td><td>3 × 10/lado</td><td>⚠️ Estabilização lombar — nunca pule</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- TREINO C -->
+  <div class="card">
+    <div class="card-title lift">Treino C — Sexta</div>
+    <div class="lbl-sm">Glúteo · Flancos · Peito · Ombro · Braços · ~58 min</div>
+    <table class="ext">
+      <thead><tr><th>Exercício</th><th>Séries</th><th>Obs</th></tr></thead>
+      <tbody>
+        <tr><td>Stiff c/ Halteres</td><td>3 × 8–12</td><td>Glúteo e posterior — lombar neutra</td></tr>
+        <tr><td>Agachamento Búlgaro c/ Halteres</td><td>3 × 8–12/lado</td><td>Volume controlado (véspera do long run)</td></tr>
+        <tr><td>Supino Reto c/ Halteres</td><td>3 × 8–12</td><td>Varia do inclinado do Treino A</td></tr>
+        <tr><td>Elevação Lateral c/ Halteres</td><td>3 × 8–12</td><td>Ombro lateral — construir volume</td></tr>
+      </tbody>
+    </table>
+    <div class="ss">
+      <div class="ss-lbl">⚡ Superset Braços · 3 rodadas · 90s descanso</div>
+      <table class="ext"><tbody>
+        <tr><td>Rosca Martelo c/ Halteres</td><td>3 × 8–12</td><td>Bíceps + braquial</td></tr>
+        <tr><td>Tríceps Francês c/ Haltere</td><td>3 × 8–12</td><td>Cotovelo fixo, amplitude total</td></tr>
+      </tbody></table>
+    </div>
+    <table class="ext"><tbody>
+      <tr><td>Prancha Lateral</td><td>3 × 35–45s/lado</td><td>⚠️ Flanco — ponto fraco, nunca pule</td></tr>
+      <tr><td>Oblíquo c/ Cabo (Polia)</td><td>3 × 15/lado</td><td>Rotação controlada, core ativado</td></tr>
+    </tbody></table>
+    <div class="note-sm">ℹ️ Abdução de quadril com elástico: fazer no aquecimento (~5 min antes)</div>
+  </div>
+</div>
+
+<!-- ===== CORRIDA ===== -->
+<div id="corrida" class="sec">
+  <div class="sec-head">
+    <h2>Corrida</h2>
+    <span class="badge" style="background:var(--run)">Ter · Qui · Dom</span>
+  </div>
+  <div class="alert"><strong>Pace atual:</strong> 5K ~4:58 · 10K ~5:24 · 21K ~6:29/km. Meta: pace contínuo → 5:40/km. Cada sessão tem função — não troque por "correr mais".</div>
+
+  <div class="rcard">
+    <div class="rtype">Terça · Semana 1 e 3</div>
+    <h3>Intervalado — VO₂máx</h3>
+    <div class="rstats">
+      <div class="rstat"><div class="lbl">Duração</div><div class="val">~50 min</div></div>
+      <div class="rstat"><div class="lbl">Distância</div><div class="val">7–9 km</div></div>
+      <div class="rstat"><div class="lbl">Zona</div><div class="val">Z4–Z5</div></div>
+    </div>
+    <div class="rdesc"><strong>Estrutura:</strong> 10 min aquecimento (Z2) → 6×800m em ~5:00–5:10/km com 90s trote entre cada → 10 min volta à calma.<br><strong>Objetivo:</strong> melhorar VO₂máx e baixar pace em provas curtas.</div>
+  </div>
+
+  <div class="rcard">
+    <div class="rtype">Terça · Semana 2 e 4</div>
+    <h3>Tempo Run — Limiar</h3>
+    <div class="rstats">
+      <div class="rstat"><div class="lbl">Duração</div><div class="val">~55 min</div></div>
+      <div class="rstat"><div class="lbl">Distância</div><div class="val">9–11 km</div></div>
+      <div class="rstat"><div class="lbl">Zona</div><div class="val">Z3–Z4</div></div>
+    </div>
+    <div class="rdesc"><strong>Estrutura:</strong> 10 min aquecimento → 30–35 min contínuo em ~5:45–5:50/km → 10 min trote leve.<br><strong>Objetivo:</strong> empurrar o limiar anaeróbico. Base para o sub 2h na meia.</div>
+  </div>
+
+  <div class="rcard" style="border-left-color:#e07820">
+    <div class="rtype" style="background:#e07820">Quinta · Toda semana</div>
+    <h3>Fartlek + Cadência</h3>
+    <div class="rstats">
+      <div class="rstat"><div class="lbl">Duração</div><div class="val">~50 min</div></div>
+      <div class="rstat"><div class="lbl">Distância</div><div class="val">8–10 km</div></div>
+      <div class="rstat"><div class="lbl">Zona</div><div class="val">Z2–Z3</div></div>
+    </div>
+    <div class="rdesc"><strong>Estrutura:</strong> 10 min aquecimento → 30 min fartlek livre → 10 min trote.<br><strong>Cadência:</strong> 170–180 passadas/min. Passos curtos e rápidos. Reduz impacto na lombar.</div>
+  </div>
+
+  <div class="rcard" style="border-left-color:#7b3fbf">
+    <div class="rtype" style="background:#7b3fbf">Domingo · Long Run</div>
+    <h3>Corrida Longa — Base Aeróbica</h3>
+    <div class="rstats">
+      <div class="rstat"><div class="lbl">Sem 1</div><div class="val">14 km</div></div>
+      <div class="rstat"><div class="lbl">Sem 2</div><div class="val">16 km</div></div>
+      <div class="rstat"><div class="lbl">Sem 3</div><div class="val">18 km</div></div>
+      <div class="rstat"><div class="lbl">Sem 4</div><div class="val">13 km ↓</div></div>
+    </div>
+    <div class="rdesc"><strong>Pace:</strong> ~6:10–6:30/km. Confortável — você deve conseguir conversar. Foco em Z2, não no pace. Leve água acima de 14km.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title run">Progressão — Julho</div>
+    <table class="progt">
+      <thead><tr><th>Semana</th><th>Ter</th><th>Qui</th><th>Dom</th><th>Vol.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>24/06</strong></td><td>6×800m</td><td>Fartlek 8k</td><td>14 km</td><td>~33k</td></tr>
+        <tr><td><strong>01/07 🎯</strong></td><td>Tempo 30'</td><td>Cadência 9k</td><td>16 km</td><td>~36k</td></tr>
+        <tr><td><strong>08/07</strong></td><td>6×800m</td><td>Fartlek 9k</td><td>18 km</td><td>~39k</td></tr>
+        <tr><td><strong>15/07</strong></td><td>Tempo 35'</td><td>Cadência 9k</td><td>18–19k</td><td>~40k</td></tr>
+        <tr><td><strong>22/07 🏆</strong></td><td>Trote leve</td><td>Strides</td><td>MEIA</td><td>Prova</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== MOBILIDADE ===== -->
+<div id="mobilidade" class="sec">
+  <div class="sec-head">
+    <h2>Mobilidade</h2>
+    <span class="badge" style="background:var(--mob)">Sábado · 45–60 min</span>
+  </div>
+  <div class="alert"><strong>Filosofia:</strong> não pule o sábado — mobilidade é o que te mantém treinando sem lesão. Foco: quadril, tornozelo e lombar.</div>
+
+  <div class="mob-block">
+    <div class="mob-phase">Fase 1 — Ativação Articular <span>10 min</span></div>
+    <table class="mobt"><tbody>
+      <tr><td>Rotação de tornozelo</td><td>10 círculos cada · sentado no chão</td></tr>
+      <tr><td>Rotação de quadril (deitado)</td><td>10 reps cada lado</td></tr>
+      <tr><td>Rotação torácica (gato/vaca)</td><td>10 reps lentas</td></tr>
+      <tr><td>Círculos de ombro</td><td>10 pra frente / 10 pra trás</td></tr>
+      <tr><td>Rotação cervical lenta</td><td>5 pra cada lado · sem forçar</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="mob-block">
+    <div class="mob-phase">Fase 2 — Quadril e Lombar <span>15 min ⚠️</span></div>
+    <table class="mobt"><tbody>
+      <tr><td>90/90 Hip Stretch</td><td>2 min cada lado</td></tr>
+      <tr><td>Frog Stretch</td><td>2 min · quatro apoios, abre os joelhos</td></tr>
+      <tr><td>Deep Squat Hold</td><td>2 × 60s · segure algo se necessário</td></tr>
+      <tr><td>Pigeon Pose</td><td>90s cada lado</td></tr>
+      <tr><td>Child's Pose lateral</td><td>60s cada lado</td></tr>
+      <tr><td>Abdução de quadril deitado</td><td>15 reps × 2 · glúteo médio</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="mob-block">
+    <div class="mob-phase">Fase 3 — Tornozelo e Posterior <span>10 min</span></div>
+    <table class="mobt"><tbody>
+      <tr><td>Panturrilha na parede</td><td>60s cada · joelho reto e dobrado</td></tr>
+      <tr><td>Mobilidade tornozelo no degrau</td><td>15 reps · joelho além do dedo</td></tr>
+      <tr><td>Posterior c/ elástico (deitado)</td><td>60s cada perna</td></tr>
+      <tr><td>Flexor de quadril (meia lua)</td><td>60s cada lado</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="mob-block">
+    <div class="mob-phase">Fase 4 — Core e Lombar <span>10 min</span></div>
+    <table class="mobt"><tbody>
+      <tr><td>Cat-Cow lento</td><td>10 reps · expira na flexão</td></tr>
+      <tr><td>Glute Bridge isométrico</td><td>3 × 45s</td></tr>
+      <tr><td>Superman Hold</td><td>10 × 5s · boca pra baixo</td></tr>
+      <tr><td>Rotação torácica c/ bastão</td><td>10 cada lado</td></tr>
+      <tr><td>Respiração diafragmática</td><td>5 min · mão na barriga</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ===== DIETA ===== -->
+<div id="dieta" class="sec">
+  <div class="sec-head">
+    <h2>Dieta</h2>
+    <span class="badge" style="background:var(--warn)">~2.800–3.000 kcal</span>
+  </div>
+  <div class="alert"><strong>Estratégia:</strong> superávit leve (~200–300 kcal) para ganho de massa sem acumular gordura. Alta proteína. Carboidratos estratégicos pré/pós treino. Gelato liberado com consciência 🍦</div>
+
+  <div class="meal">
+    <div class="meal-hdr"><div><div class="meal-time">06h30–07h30</div><div class="meal-name">Café da Manhã · Pré-treino</div></div><div class="meal-kcal">~650</div></div>
+    <div class="meal-items">
+      <div class="mi"><span>1 pão francês + 3 ovos mexidos + queijo cottage</span><span class="mac">Proteína ↑</span></div>
+      <div class="mi"><span>Café preto 200ml</span><span class="mac">Cafeína = performance ✓</span></div>
+      <div class="mi"><span>Banana + mamão + granola sem açúcar</span><span class="mac">Remove o mel</span></div>
+      <div class="mi"><span>1 col pasta de amendoim</span><span class="mac">Gordura boa + saciedade</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hdr"><div><div class="meal-time">10h–11h</div><div class="meal-name">Pós-treino · Lanche</div></div><div class="meal-kcal">~350</div></div>
+    <div class="meal-items">
+      <div class="mi"><span>1 dose de Whey</span><span class="mac">⚡ Até 60 min pós-treino</span></div>
+      <div class="mi"><span>1 fruta (maçã, pera ou banana)</span><span class="mac">Repõe glicogênio</span></div>
+      <div class="mi"><span>30g castanhas</span><span class="mac">Zinco + ômega 3</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hdr"><div><div class="meal-time">12h30–13h30</div><div class="meal-name">Almoço</div></div><div class="meal-kcal">~800</div></div>
+    <div class="meal-items">
+      <div class="mi"><span>Arroz (4–5 col) + feijão (1 concha)</span><span class="mac">Carboidrato base ✓</span></div>
+      <div class="mi"><span>200g frango grelhado ou carne magra</span><span class="mac">40g+ proteína</span></div>
+      <div class="mi"><span>Salada verde à vontade</span><span class="mac">Fibra + micronutrientes</span></div>
+      <div class="mi"><span>Fio de azeite extra virgem</span><span class="mac">Gordura boa</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hdr"><div><div class="meal-time">16h–17h</div><div class="meal-name">Lanche · Pré-turno</div></div><div class="meal-kcal">~400</div></div>
+    <div class="meal-items">
+      <div class="mi"><span>Iogurte grego natural (200g)</span><span class="mac">~17g proteína</span></div>
+      <div class="mi"><span>Aveia (3 col) + frutas picadas</span><span class="mac">Energia lenta pro turno</span></div>
+      <div class="mi"><span>Café preto ou chá (opcional)</span><span class="mac">Sem açúcar</span></div>
+    </div>
+  </div>
+
+  <div class="meal">
+    <div class="meal-hdr"><div><div class="meal-time">20h30–21h30</div><div class="meal-name">Jantar</div></div><div class="meal-kcal">~550</div></div>
+    <div class="meal-items">
+      <div class="mi"><span>150–180g frango / ovo / atum</span><span class="mac">Proteína alta · carb baixo</span></div>
+      <div class="mi"><span>Salada completa + pepino + rúcula</span><span class="mac">Volume sem calorias</span></div>
+      <div class="mi"><span>½ abacate ou azeite + limão</span><span class="mac">Gordura saudável</span></div>
+      <div class="mi" style="background:#fff8ee;border-radius:3px;padding:7px 6px"><span>🍦 Gelato 1 bola (80–100g) = ~120 kcal</span><span class="mac">Limite em dias de treino intenso</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Macros · Dias de Treino</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;margin-top:8px">
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--lift)">180g</div><div style="font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:.8px">Proteína · 2,1g/kg</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--warn)">330g</div><div style="font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:.8px">Carboidrato</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--mob)">80g</div><div style="font-size:10px;color:var(--mid);text-transform:uppercase;letter-spacing:.8px">Gordura</div></div>
+    </div>
+    <div class="macrobar"><div class="mp" style="width:24%"></div><div class="mc" style="width:44%"></div><div class="mf" style="width:32%"></div></div>
+    <div class="macro-legend">
+      <span><i class="mdot" style="background:var(--lift)"></i>Proteína 24%</span>
+      <span><i class="mdot" style="background:var(--warn)"></i>Carboidrato 44%</span>
+      <span><i class="mdot" style="background:var(--mob)"></i>Gordura 32%</span>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--mid);border-top:1px solid var(--line);padding-top:10px;line-height:1.7">
+      💧 Mínimo 3L água/dia. Long run: +500ml por hora.<br>
+      🍦 Gelato: até 2x/semana sem culpa. Fim de semana a régua afrouxa — volta na segunda.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
